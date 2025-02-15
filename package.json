@@ -14,14 +14,88 @@
   "contributes": {
     "commands": [
       {
-        "command": "command-keeper.helloWorld",
-        "title": "Hello World"
+        "command": "commandKeeper.saveCommands",
+        "title": "Command Keeper: Save Commands"
+      },
+      {
+        "command": "commandKeeper.runCommands",
+        "title": "Command Keeper: Run Commands"
+      },
+      {
+        "command": "commandKeeper.listCommands",
+        "title": "Command Keeper: List Commands"
+      },
+      {
+        "command": "commandKeeper.openEditor",
+        "title": "Command Keeper: Open Commands Editor"
+      },
+      {
+        "command": "commandKeeper.toggleSidebar",
+        "title": "Toggle Command Keeper Sidebar"
       }
-    ]
+    ],
+    "keybindings": [
+      {
+        "command": "commandKeeper.toggleSidebar",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      },
+      {
+        "command": "commandKeeper.saveCommands",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s"
+      },
+      {
+        "command": "commandKeeper.runCommands",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r"
+      },
+      {
+        "command": "commandKeeper.listCommands",
+        "key": "ctrl+alt+9",
+        "mac": "cmd+alt+9"
+      },
+      {
+        "command": "commandKeeper.openEditor",
+        "key": "ctrl+alt+k",
+        "mac": "cmd+alt+k"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "commandKeeperSidebar",
+          "title": "Command Keeper",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "commandKeeperSidebar": [
+        {
+          "id": "commandKeeperView",
+          "name": "Saved Commands",
+          "type": "webview",
+          "icon": "$(gear)"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Command Keeper",
+      "properties": {
+        "commandKeeper.commands": {
+          "type": "object",
+          "default": {},
+          "description": "A list of aliases and their corresponding terminal commands."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
+    "compile:local": "tsc -p ./ && cp -r media out/media",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",

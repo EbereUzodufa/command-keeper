@@ -1,0 +1,124 @@
+body {
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-editor-foreground);
+  background-color: var(--vscode-editor-background);
+  padding: 10px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  text-align: left;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--vscode-button-foreground);
+  border: none;
+}
+
+button.cmd-keeper-action-btn {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  text-align: center;
+}
+
+button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.cmd-keeper-new-command,
+.cmd-keeper-edit-command {
+  color: var(--vscode-editor-foreground);
+  background-color: var(--vscode-editor-background);
+  font-family: var(--vscode-font-family);
+  padding: 20px;
+  max-width: 600px;
+}
+
+.cmd-keeper-new-command button,
+.cmd-keeper-edit-command button {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  width: fit-content;
+}
+
+.cmd-keeper-new-command button:hover,
+.cmd-keeper-edit-command button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.cmd-keeper-new-command label,
+.cmd-keeper-edit-command label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: var(--vscode-editor-foreground);
+}
+
+.cmd-keeper-new-command input,
+.cmd-keeper-new-command textarea,
+.cmd-keeper-edit-command input,
+.cmd-keeper-edit-command textarea {
+  width: 100%;
+  padding: 8px;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.cmd-keeper-cmd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.cmd-keeper-cmd-add-new-cmd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.cmd-keeper-cmd-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.cmd-keeper-cmd-item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cmd-keeper-cmd-item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.cmd-keeper-btn-cmd-run,
+.cmd-keeper-btn-cmd-edit,
+.cmd-keeper-btn-cmd-delete {
+  border: 1px solid var(--vscode-button-background);
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+.cmd-keeper-cmd-item-actions .cmd-keeper-btn-cmd-edit,
+.cmd-keeper-cmd-item-actions .cmd-keeper-btn-cmd-delete {
+  color: 1px solid var(--vscode-button-background);
+  background-color: transparent;
+}
