@@ -52,8 +52,8 @@
       },
       {
         "command": "commandKeeper.listCommands",
-        "key": "ctrl+alt+9",
-        "mac": "cmd+alt+9"
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
       },
       {
         "command": "commandKeeper.openEditor",
