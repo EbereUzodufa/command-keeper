@@ -50,3 +50,14 @@ export interface CmdKeeperExtensionMessage {
   commands: string[];
   payload: CmdKeeperCommandValue;
 }
+
+export interface IExportImportFormat {
+  data: IExportImportItemFormat[];
+}
+
+export interface IExportImportItemFormat {
+  id: string;
+  title: string;
+  command: string[];
+  createdAt: string;
+}

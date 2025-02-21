@@ -10,6 +10,8 @@ import {
   CmdKeeperCommandValue,
   CmdKeeperExtensionMessage,
   CmdKeeperUpdateWebviewType,
+  IExportImportFormat,
+  IExportImportItemFormat,
 } from "./extension.model";
 
 // This method is called when your extension is activated
@@ -363,18 +365,48 @@ class CommandKeeperSidebarProvider implements vscode.WebviewViewProvider {
 
           try {
             const fileContent = await vscode.workspace.fs.readFile(uri[0]);
-            const commands = JSON.parse(fileContent.toString());
+            const commands: IExportImportFormat = JSON.parse(
+              fileContent.toString()
+            );
 
-            if (typeof commands !== "object" || Array.isArray(commands)) {
+            if (
+              typeof commands !== "object" ||
+              Array.isArray(commands) ||
+              !commands.data
+            ) {
               vscode.window.showErrorMessage("Invalid JSON format.");
               return;
             }
 
             // Merge existing commands with imported ones
-            const existingCommands = vscode.workspace
-              .getConfiguration()
-              .get(CMD_KEEPER_CONFIG_KEY, {});
-            const updatedCommands = { ...existingCommands, ...commands };
+            const existingCommands: CmdKeeperCommandKeyValue =
+              getStoredCommands();
+
+            const importedCommands: CmdKeeperCommandKeyValue =
+              commands.data.reduce(
+                (
+                  acc: CmdKeeperCommandKeyValue,
+                  item: IExportImportItemFormat
+                ) => {
+                  if (!existingCommands[item.id]) {
+                    acc[item.id] = {
+                      id: item.id,
+                      title: item.title,
+                      command: item.command.join(CMD_KEEPER_DELIMITER),
+                      createdAt: item.createdAt,
+                      updatedAt: new Date().toISOString(),
+                    };
+                  }
+
+                  return acc;
+                },
+                {}
+              );
+
+            const updatedCommands: CmdKeeperCommandKeyValue = {
+              ...existingCommands,
+              ...importedCommands,
+            };
 
             vscode.workspace
               .getConfiguration()
@@ -396,15 +428,27 @@ class CommandKeeperSidebarProvider implements vscode.WebviewViewProvider {
         }
 
         if (message.command === CmdKeeperCommand.EXPORT_COMMAND) {
-          const commands = vscode.workspace
-            .getConfiguration()
-            .get(CMD_KEEPER_CONFIG_KEY, {});
+          const commands: CmdKeeperCommandKeyValue = getStoredCommands();
           if (Object.keys(commands).length === 0) {
             vscode.window.showWarningMessage("No commands to export.");
             return;
           }
+          const exportContent: IExportImportItemFormat[] = Object.values(
+            commands
+          ).map((cmd) => {
+            return {
+              id: cmd.id,
+              title: cmd.title,
+              command: cmd.command.split(CMD_KEEPER_DELIMITER),
+              createdAt: cmd.createdAt,
+            };
+          });
 
-          const jsonContent = JSON.stringify(commands, null, 2);
+          const exportData: IExportImportFormat = {
+            data: exportContent,
+          };
+
+          const jsonContent = JSON.stringify(exportData, null, 2);
           const uri = await vscode.window.showSaveDialog({
             filters: { "JSON Files": ["json"] },
             saveLabel: "Export Commands",
@@ -585,9 +629,7 @@ const getStoredCommands = (): CmdKeeperCommandKeyValue => {
 };
 
 const getStoredStoredCommands = (): CmdKeeperCommandValue[] => {
-  const savedCommands: CmdKeeperCommandKeyValue = vscode.workspace
-    .getConfiguration()
-    .get(CMD_KEEPER_CONFIG_KEY, {});
+  const savedCommands: CmdKeeperCommandKeyValue = getStoredCommands();
 
   const commandList: CmdKeeperCommandValue[] = Object.values(savedCommands);
 
