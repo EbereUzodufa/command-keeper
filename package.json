@@ -2,7 +2,14 @@
   "name": "command-keeper",
   "displayName": "Command Keeper",
   "description": "Easily store and execute your frequently used terminal commands with ease",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "publisher": "EbereUzodufa",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EbereUzodufa/command-keeper"
+  },
   "engines": {
     "vscode": "^1.96.0"
   },
@@ -90,7 +97,43 @@
           "description": "A list of aliases and their corresponding terminal commands."
         }
       }
-    }
+    },
+    "walkthroughs": [
+      {
+        "id": "commandKeeperGettingStarted",
+        "title": "Getting Started with Command Keeper",
+        "description": "Learn how to use Command Keeper efficiently.",
+        "steps": [
+          {
+            "id": "step1",
+            "title": "Open the Command Keeper Sidebar",
+            "description": "Press `Cmd + Alt + L` / `Ctrl + Alt + L` to toggle the sidebar.",
+            "media": {
+              "image": "media/sidebar.png",
+              "altText": "Command Keeper Sidebar"
+            }
+          },
+          {
+            "id": "step2",
+            "title": "Save Your First Command",
+            "description": "Click **Save Command**, enter a name and command, and save it.",
+            "media": {
+              "image": "media/save-command.png",
+              "altText": "Save Command UI"
+            }
+          },
+          {
+            "id": "step3",
+            "title": "Execute a Saved Command",
+            "description": "Click on any saved command in the sidebar to run it in the terminal.",
+            "media": {
+              "image": "media/execute-command.png",
+              "altText": "Executing a command"
+            }
+          }
+        ]
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
