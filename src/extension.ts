@@ -22,7 +22,7 @@ export function activate(context: vscode.ExtensionContext) {
 
   // Command: Add a new alias
   const saveCommands = vscode.commands.registerCommand(
-    "commandKeeper.saveCommands",
+    CmdKeeperCommand.SAVE_CMD,
     async () => {
       const aliasName = await vscode.window.showInputBox({
         prompt: "Enter command name",
@@ -228,7 +228,7 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   context.subscriptions.push(
-    vscode.commands.registerCommand("commandKeeper.toggleSidebar", () => {
+    vscode.commands.registerCommand(CmdKeeperCommand.TOGGLE_SIDEBAR_CMD, () => {
       vscode.commands.executeCommand(
         "workbench.view.extension.commandKeeperSidebar"
       );
@@ -348,6 +348,78 @@ class CommandKeeperSidebarProvider implements vscode.WebviewViewProvider {
 
           reloadCommandData(webviewView.webview);
         }
+
+        if (message.command === CmdKeeperCommand.IMPORT_COMMAND) {
+          const uri = await vscode.window.showOpenDialog({
+            filters: { "JSON Files": ["json"] },
+            canSelectMany: false,
+            openLabel: "Import Commands",
+          });
+
+          if (!uri || uri.length === 0) {
+            vscode.window.showErrorMessage("No file selected.");
+            return;
+          }
+
+          try {
+            const fileContent = await vscode.workspace.fs.readFile(uri[0]);
+            const commands = JSON.parse(fileContent.toString());
+
+            if (typeof commands !== "object" || Array.isArray(commands)) {
+              vscode.window.showErrorMessage("Invalid JSON format.");
+              return;
+            }
+
+            // Merge existing commands with imported ones
+            const existingCommands = vscode.workspace
+              .getConfiguration()
+              .get(CMD_KEEPER_CONFIG_KEY, {});
+            const updatedCommands = { ...existingCommands, ...commands };
+
+            vscode.workspace
+              .getConfiguration()
+              .update(
+                CMD_KEEPER_CONFIG_KEY,
+                updatedCommands,
+                vscode.ConfigurationTarget.Global
+              );
+            vscode.window.showInformationMessage(
+              "Commands imported successfully."
+            );
+
+            reloadCommandData(webviewView.webview);
+          } catch (error: unknown) {
+            vscode.window.showErrorMessage(
+              `Failed to import commands: ${(error as Error)?.message}`
+            );
+          }
+        }
+
+        if (message.command === CmdKeeperCommand.EXPORT_COMMAND) {
+          const commands = vscode.workspace
+            .getConfiguration()
+            .get(CMD_KEEPER_CONFIG_KEY, {});
+          if (Object.keys(commands).length === 0) {
+            vscode.window.showWarningMessage("No commands to export.");
+            return;
+          }
+
+          const jsonContent = JSON.stringify(commands, null, 2);
+          const uri = await vscode.window.showSaveDialog({
+            filters: { "JSON Files": ["json"] },
+            saveLabel: "Export Commands",
+          });
+
+          if (uri) {
+            await vscode.workspace.fs.writeFile(
+              uri,
+              Buffer.from(jsonContent, "utf8")
+            );
+            vscode.window.showInformationMessage(
+              `Commands exported to ${uri.fsPath}`
+            );
+          }
+        }
       }
     );
   }
@@ -405,7 +477,16 @@ class CommandKeeperSidebarProvider implements vscode.WebviewViewProvider {
       </head>
       <body class="cmd-keeper-command-list">
             <h3>Saved Commands</h3>
-            <div id="cmd-keeper-cmd-add-new-cmd">
+            <div id="cmd-keeper-cmd-export-import-wrapper" class="cmd-keeper-cmd-export-import-wrapper">
+                <button id="cmd-keeper-cmd-btn-export-cmd" class="cmd-keeper-action-btn cmd-keeper-cmd-btn-export-cmd">
+                  Export Commands
+                </button>
+
+                <button id="cmd-keeper-cmd-btn-import-cmd" class="cmd-keeper-action-btn cmd-keeper-cmd-btn-import-cmd">
+                  Import Commands
+                </button>
+            </div>
+            <div id="cmd-keeper-cmd-add-new-cmd" class="cmd-keeper-cmd-add-new-cmd-wrapper">
                 <button id="cmd-keeper-cmd-btn-add-new-cmd" class="cmd-keeper-action-btn">Add New Command</button>
             </div>
             <div id="cmd-keeper-cmd-list"></div>

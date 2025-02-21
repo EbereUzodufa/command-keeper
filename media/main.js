@@ -10,6 +10,8 @@
     LOAD_COMMANDS: "commandKeeper.cmd.loadCommands",
     DISPLAY_COMMANDS: "commandKeeper.cmd.displayCommands",
     OPEN_EDITOR_ACTION: "commandKeeper.cmd.openEditor",
+    IMPORT_COMMAND: "commandKeeper.cmd.import",
+    EXPORT_COMMAND: "commandKeeper.cmd.export",
   };
   const CMD_KEEPER_DELIMITER = "~~~";
 
@@ -190,5 +192,20 @@
         },
       });
     }
+  }
+
+  const importCmdBtn = document.getElementById("cmd-keeper-cmd-btn-import-cmd");
+  const exportCmdBtn = document.getElementById("cmd-keeper-cmd-btn-export-cmd");
+
+  if (importCmdBtn) {
+    importCmdBtn.addEventListener("click", () => {
+      vscode.postMessage({ command: CmdKeeperCommand.IMPORT_COMMAND });
+    });
+  }
+
+  if (exportCmdBtn) {
+    exportCmdBtn.addEventListener("click", () => {
+      vscode.postMessage({ command: CmdKeeperCommand.EXPORT_COMMAND });
+    });
   }
 })();

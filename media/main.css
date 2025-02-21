@@ -82,12 +82,22 @@ button:hover {
   padding: 0.5rem;
 }
 
-.cmd-keeper-cmd-add-new-cmd {
+.cmd-keeper-cmd-add-new-cmd-wrapper,
+.cmd-keeper-cmd-export-import-wrapper {
   display: flex;
   flex-wrap: wrap;
   justify-content: end;
   align-items: center;
   padding: 0.5rem;
+}
+
+.cmd-keeper-cmd-btn-export-cmd,
+.cmd-keeper-cmd-btn-import-cmd {
+  flex: 1;
+}
+
+.cmd-keeper-cmd-export-import-wrapper {
+  gap: 0.5rem;
 }
 
 .cmd-keeper-cmd-list {
