@@ -315,6 +315,20 @@ class CommandKeeperSidebarProvider implements vscode.WebviewViewProvider {
             .split(CMD_KEEPER_DELIMITER)
             .forEach((cmd: string) => terminal.sendText(cmd));
           terminal.show();
+
+          // const selectedScript = message.payload.command
+          //   .split(CMD_KEEPER_DELIMITER)
+          //   .join(" && ");
+
+          // const task = new vscode.Task(
+          //   { type: "shell", script: selectedScript },
+          //   vscode.TaskScope.Workspace,
+          //   selectedScript,
+          //   "shell",
+          //   new vscode.ShellExecution(`${selectedScript}`)
+          // );
+
+          // await vscode.tasks.executeTask(task);
         }
 
         if (message.command === CmdKeeperCommand.DELETE) {
