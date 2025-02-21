@@ -4,6 +4,10 @@
   "description": "Easily store and execute your frequently used terminal commands with ease",
   "version": "1.0.0",
   "publisher": "EbereUzodufa",
+  "icon": "media/logo.png",
+  "author": {
+    "name": "Ebere Uzodufa"
+  },
   "private": true,
   "license": "MIT",
   "repository": {
