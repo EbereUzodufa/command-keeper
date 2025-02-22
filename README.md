@@ -1,26 +1,77 @@
 # Command Keeper
 
-Command Keeper is a VS Code extension that allows you to save and quickly execute commonly used terminal commands.
+![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)
+
+Command Keeper is a VS Code extension that helps you save and run frequently used commands efficiently. Access your saved commands via the UI sidebar or use the quick command palette.
+
+---
+
+![description](description.gif)
+
+---
 
 ## Features
 
-- Save terminal commands with a custom name
-- Run saved commands directly from VS Code
-- Sidebar for quick access to all saved commands
-- Import/export command groups as JSON
+- **Save Commands:** Store frequently used terminal commands with a custom name.
+- **Run Commands:** Execute saved commands directly from VS Code.
+- **Quick Sidebar Access:** View and run saved commands from the Command Keeper sidebar.
+- **Export & Import Commands:** Easily backup or share your saved commands as a JSON file.
+- **Keyboard Shortcuts:** Quickly access features with customizable keybindings.
+
+---
 
 ## Installation
 
-1. Open **Extensions** (`Cmd + Shift + X` / `Ctrl + Shift + X`).
-2. Search for **Command Keeper**.
-3. Click **Install**.
+1. Open VS Code and navigate to the **Extensions** view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Search for `Command Keeper` and click **Install**.
+3. Reload or restart VS Code if needed.
+
+---
 
 ## Usage
 
-1. Open Command Keeper via `Cmd + Alt + L` / `Ctrl + Alt + L`.
-2. Click **"Save Command"** to add a new command.
-3. Select a saved command from the sidebar to execute it.
+### 📌 Using the Sidebar
 
-## Configuration
+1. Open the sidebar via `Ctrl+Alt+L` / `Cmd+Alt+L`.
+2. Click on a saved command to run it in the terminal.
+3. Use the **Save Command** button to add new commands.
 
-You can customize settings by modifying your VS Code settings.
+### 🏷️ Using Commands
+
+Access commands via the **Command Palette** (`Ctrl+Shift+P` / `Cmd+Shift+P`):
+
+- `Command Keeper: Save Commands` → Save a new command.
+- `Command Keeper: Run Commands` → Choose and execute a saved command.
+- `Command Keeper: List Commands` → View all saved commands.
+- `Command Keeper: Open Commands Editor` → Open UI editor for command management.
+- `Toggle Command Keeper Sidebar` → Show/hide the sidebar.
+
+### ⌨️ Keyboard Shortcuts
+
+| Command        | Windows/Linux  | macOS         |
+| -------------- | -------------- | ------------- |
+| Toggle Sidebar | `Ctrl+Alt+L`   | `Cmd+Alt+L`   |
+| Save Command   | `Ctrl+Alt+S`   | `Cmd+Alt+S`   |
+| Run Command    | `Ctrl+Alt+R`   | `Cmd+Alt+R`   |
+| List Commands  | `Ctrl+Shift+L` | `Cmd+Shift+L` |
+| Open Editor    | `Ctrl+Alt+K`   | `Cmd+Alt+K`   |
+
+---
+
+## 📤 Export & Import Commands
+
+**Export:**
+
+1. Open the Command Keeper sidebar.
+2. Click the **Export** button to download a JSON backup of your commands.
+
+**Import:**
+
+1. Open the sidebar and click the **Import** button.
+2. Select a valid JSON file to restore your saved commands.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
