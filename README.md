@@ -6,7 +6,7 @@ Command Keeper is a VS Code extension that helps you save and run frequently use
 
 ---
 
-![description](description.gif)
+![description](https://res.cloudinary.com/dv1dxey5w/image/upload/v1740232512/cmd-keeper/omtiwmh9xqpv4yckhmlk.gif)
 
 ---
 
