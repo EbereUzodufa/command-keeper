@@ -45,28 +45,28 @@
     "keybindings": [
       {
         "command": "commandKeeper.toggleSidebar",
-        "key": "ctrl+alt+l",
-        "mac": "cmd+alt+l"
+        "key": "ctrl+shift+alt+c",
+        "mac": "cmd+shift+alt+c"
       },
       {
         "command": "commandKeeper.saveCommands",
-        "key": "ctrl+alt+s",
-        "mac": "cmd+alt+s"
+        "key": "ctrl+shift+alt+s",
+        "mac": "cmd+shift+alt+s"
       },
       {
         "command": "commandKeeper.runCommands",
-        "key": "ctrl+alt+r",
-        "mac": "cmd+alt+r"
+        "key": "ctrl+shift+alt+r",
+        "mac": "cmd+shift+alt+r"
       },
       {
         "command": "commandKeeper.listCommands",
-        "key": "ctrl+shift+l",
-        "mac": "cmd+shift+l"
+        "key": "ctrl+shift+alt+l",
+        "mac": "cmd+shift+alt+l"
       },
       {
         "command": "commandKeeper.openEditor",
-        "key": "ctrl+alt+k",
-        "mac": "cmd+alt+k"
+        "key": "ctrl+shift+alt+k",
+        "mac": "cmd+shift+alt+k"
       }
     ],
     "viewsContainers": {

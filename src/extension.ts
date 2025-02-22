@@ -75,7 +75,7 @@ export function activate(context: vscode.ExtensionContext) {
       }
 
       const aliasList = Object.entries(commands)
-        .map(([alias, cmd]) => `${alias}: ${cmd}`)
+        .map(([, cmd]) => `${cmd.title}`)
         .join("\n");
       vscode.window.showInformationMessage(`Saved Aliases:\n${aliasList}`);
     }
@@ -670,9 +670,12 @@ const createNewCommand = (payload: {
 
 const executeCommand = async () => {
   const commands: CmdKeeperCommandKeyValue = getStoredCommands();
-  const aliasName = await vscode.window.showQuickPick(Object.keys(commands), {
-    placeHolder: "Select an alias to run",
-  });
+  const aliasName = await vscode.window.showQuickPick(
+    Object.values(commands).map((cmd) => cmd.title),
+    {
+      placeHolder: "Select an alias to run",
+    }
+  );
 
   if (!aliasName) {
     vscode.window.showErrorMessage("No alias selected.");

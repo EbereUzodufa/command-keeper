@@ -32,7 +32,7 @@ Command Keeper is a VS Code extension that helps you save and run frequently use
 
 ### 📌 Using the Sidebar
 
-1. Open the sidebar via `Ctrl+Alt+L` / `Cmd+Alt+L`.
+1. Open the sidebar via `Ctrl+Shift+Alt+C` / `Cmd+Shift+Alt+C`.
 2. Click on a saved command to run it in the terminal.
 3. Use the **Save Command** button to add new commands.
 
@@ -48,13 +48,13 @@ Access commands via the **Command Palette** (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 
 ### ⌨️ Keyboard Shortcuts
 
-| Command        | Windows/Linux  | macOS         |
-| -------------- | -------------- | ------------- |
-| Toggle Sidebar | `Ctrl+Alt+L`   | `Cmd+Alt+L`   |
-| Save Command   | `Ctrl+Alt+S`   | `Cmd+Alt+S`   |
-| Run Command    | `Ctrl+Alt+R`   | `Cmd+Alt+R`   |
-| List Commands  | `Ctrl+Shift+L` | `Cmd+Shift+L` |
-| Open Editor    | `Ctrl+Alt+K`   | `Cmd+Alt+K`   |
+| Command        | Windows/Linux      | macOS             |
+| -------------- | ------------------ | ----------------- |
+| Toggle Sidebar | `Ctrl+Shift+Alt+C` | `Cmd+Shift+Alt+C` |
+| Save Command   | `Ctrl+Shift+Alt+S` | `Cmd+Shift+Alt+S` |
+| Run Command    | `Ctrl+Shift+Alt+R` | `Cmd+Shift+Alt+R` |
+| List Commands  | `Ctrl+Shift+Alt+L` | `Cmd+Shift+Alt+L` |
+| Open Editor    | `Ctrl+Shift+Alt+K` | `Cmd+Shift+Alt+K` |
 
 ---
 
