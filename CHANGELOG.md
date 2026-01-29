@@ -2,6 +2,16 @@
 
 All notable changes to the "command-keeper" extension will be documented in this file.
 
+## [1.0.1] - 2025-01-29
+
+#### Enhancements
+
+- **Saving** - Fixed issue where commands containing quotes (`"` or `'`) would break the edit form
+
+#### Notes
+
+- No breaking changes expected.
+
 ## [1.0.0] - 2025-02-21
 
 ### Initial Release

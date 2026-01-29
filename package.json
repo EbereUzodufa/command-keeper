@@ -2,7 +2,7 @@
   "name": "command-keeper",
   "displayName": "Command Keeper",
   "description": "Easily store and execute your frequently used terminal commands with ease",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "EbereUzodufa",
   "icon": "media/logo.png",
   "private": true,

@@ -267,6 +267,15 @@ function getNonce() {
   return text;
 }
 
+function escapeHtmlAttribute(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 class CommandKeeperSidebarProvider implements vscode.WebviewViewProvider {
   public static readonly viewType = "commandKeeperView";
   constructor(private readonly extensionUri: vscode.Uri) {}
@@ -618,7 +627,7 @@ function getEditCommandWebviewContent(payload: {
 				<meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="${styleMainUri}" rel="stylesheet">
       </head>
-  <body class="cmd-keeper-edit-command" id="cmd-keeper-edit-command" data-id="${command.id}"  data-title="${command.title}"  data-command="${command.command}">
+  <body class="cmd-keeper-edit-command" id="cmd-keeper-edit-command" data-id="${escapeHtmlAttribute(command.id)}"  data-title="${escapeHtmlAttribute(command.title)}"  data-command="${escapeHtmlAttribute(command.command)}">
       <h2>Edit Command</h2>
       <label for="cmd-keeper-new-cmd-title">Title</label>
       <input id="cmd-keeper-new-cmd-title" type="text" placeholder="Enter Title" />
